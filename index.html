@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline office paper toss game driven by real mouse and touch gestures.">
+<link rel="icon" href="data:,">
+<title>Desk Flick</title>
+<link rel="stylesheet" href="style.css">
+<script src="physics.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main class="layout">
+  <header class="heading">
+    <div>
+      <h1>Desk Flick</h1>
+      <p>Grab the paper, flick toward the bin, and release.</p>
+    </div>
+    <dl class="score" aria-label="Score">
+      <div><dt>Baskets</dt><dd id="baskets">0</dd></div>
+      <div><dt>Throws</dt><dd id="throws">0</dd></div>
+    </dl>
+  </header>
+  <div class="workbench">
+    <section class="game" aria-label="Office paper toss">
+      <div class="stage">
+        <canvas id="field" width="960" height="540" tabindex="0" aria-label="Office playfield. Paper ball on the left, wastebasket on the right." aria-describedby="controls-help"></canvas>
+      </div>
+      <div class="toolbar">
+        <p id="status" role="status">Ready to throw</p>
+        <div class="actions">
+          <button type="button" id="example">Example</button>
+          <button type="button" id="replay" disabled>Replay</button>
+        </div>
+      </div>
+    </section>
+    <aside class="analysis" aria-labelledby="last-title">
+      <h2 id="last-title">Shot details</h2>
+      <dl class="readings">
+        <div><dt>Release speed</dt><dd id="speed">—</dd></div>
+        <div><dt>Release angle</dt><dd id="angle">—</dd></div>
+        <div><dt>Flight time</dt><dd id="time">—</dd></div>
+      </dl>
+      <label class="toggle"><input id="trail" type="checkbox" checked> Show flight path</label>
+      <details>
+        <summary>Keyboard controls</summary>
+        <p id="controls-help">Focus the playfield. Up and Down change the angle, Left and Right change the power, and Space throws.</p>
+      </details>
+    </aside>
+  </div>
+  <noscript><p>Enable JavaScript to play.</p></noscript>
+</main>
+</body>
+</html>
